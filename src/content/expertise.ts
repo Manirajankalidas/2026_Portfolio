@@ -163,7 +163,7 @@ export const areas: Area[] = [
   },
   {
     slug: "data-science",
-    media: { image: "/home/data-science.webp", wide: true },
+    media: { clip: "data-science" },
     title: "Data Science",
     summary:
       "Visualization, machine learning, exploratory analysis, time series and statistics.",

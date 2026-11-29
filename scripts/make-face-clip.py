@@ -44,15 +44,15 @@ F_TAG = font(MED, 34)
 F_SMALL = font(REG, 34)
 F_BIG = font(MED, 60)
 
-BG = (29, 29, 31)
-CARD = (44, 44, 46)
-CARD_ON = (10, 52, 102)
-LINE = (72, 72, 74)
-FG = (245, 245, 247)
-MUTED = (161, 161, 166)
-ACCENT = (41, 151, 255)
-GREEN = (48, 209, 88)
-AMBER = (255, 214, 10)
+BG = (245, 245, 247)  # #f5f5f7, light section colour (matches the OCR clip)
+CARD = (255, 255, 255)
+CARD_ON = (232, 241, 252)  # light blue wash for an active card
+LINE = (229, 229, 234)
+FG = (29, 29, 31)
+MUTED = (110, 110, 115)
+ACCENT = (0, 113, 227)  # #0071e3
+GREEN = (22, 150, 80)
+AMBER = (214, 140, 0)
 
 PILLS = ["Detect", "Landmarks", "Embedding", "Match"]
 THRESHOLD = 0.363  # OpenCV's documented cosine threshold for SFace
@@ -131,8 +131,8 @@ def pills(d, active):
     x = (W - (sum(widths) + gap * (len(PILLS) - 1))) / 2
     for i, p in enumerate(PILLS):
         on = i == active
-        d.rounded_rectangle((x, 46, x + widths[i], 126), radius=40, fill=CARD_ON if on else CARD, outline=ACCENT if on else LINE, width=4)
-        text_center(d, x + widths[i] / 2, 62, p, F_PILL, FG if on else MUTED)
+        d.rounded_rectangle((x, 46, x + widths[i], 126), radius=40, fill=ACCENT if on else CARD, outline=ACCENT if on else LINE, width=3)
+        text_center(d, x + widths[i] / 2, 62, p, F_PILL, (255, 255, 255) if on else MUTED)
         x += widths[i] + gap
 
 
@@ -163,7 +163,7 @@ def scene_a(img, d, f):
         lab = "face  %.2f" % float(SPEAK["face"][-1])
         lw = d.textlength(lab, font=F_TAG) + 28
         d.rectangle((cx - bw / 2, cy - bh / 2 - 52, cx - bw / 2 + lw, cy - bh / 2), fill=GREEN)
-        d.text((cx - bw / 2 + 14, cy - bh / 2 - 48), lab, font=F_TAG, fill=(10, 30, 15))
+        d.text((cx - bw / 2 + 14, cy - bh / 2 - 48), lab, font=F_TAG, fill=(255, 255, 255))
     lm = SPEAK["face"][4:14].reshape(5, 2)
     for i, (lx, ly) in enumerate(lm):
         p = seg(f, 1.7 + i * 0.22, 0.25)
@@ -245,7 +245,7 @@ def face_card(img, d, x, who, label, sub, show_box):
 
 
 def score_bar(d, x, y, w, score, p):
-    d.rounded_rectangle((x, y, x + w, y + 26), radius=13, fill=(18, 18, 20))
+    d.rounded_rectangle((x, y, x + w, y + 26), radius=13, fill=LINE)
     fill = w * clamp(score) * p
     d.rounded_rectangle((x, y, x + max(fill, 26), y + 26), radius=13, fill=GREEN)
     tx = x + w * THRESHOLD

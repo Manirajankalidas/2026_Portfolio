@@ -40,14 +40,14 @@ F_BARSUB = font(REG, 38)
 F_PILL = font(MED, 50)
 
 # Site palette (dark mode variant of the Apple-style tokens)
-BG = (29, 29, 31)  # #1d1d1f
-CARD = (44, 44, 46)  # #2c2c2e
-CARD_ON = (10, 52, 102)
-LINE = (72, 72, 74)
-FG = (245, 245, 247)
-MUTED = (161, 161, 166)  # #a1a1a6
-ACCENT = (41, 151, 255)  # #2997ff, the accent on dark
-ACCENT_DEEP = (0, 113, 227)  # #0071e3
+BG = (245, 245, 247)  # #f5f5f7, light section colour (matches the OCR clip)
+CARD = (255, 255, 255)
+CARD_ON = (232, 241, 252)  # light blue wash for an active card
+LINE = (229, 229, 234)
+FG = (29, 29, 31)
+MUTED = (110, 110, 115)
+ACCENT = (0, 113, 227)  # #0071e3
+ACCENT_DEEP = (0, 90, 190)
 
 
 def clamp(x, a=0.0, b=1.0):
@@ -119,7 +119,7 @@ def scene_a(d, f):
 
     # terminal box with typed commands
     bx0, by0, bx1, by1 = 170, 640, W - 170, 900
-    d.rounded_rectangle((bx0, by0, bx1, by1), radius=36, fill=(18, 18, 20), outline=LINE, width=3)
+    d.rounded_rectangle((bx0, by0, bx1, by1), radius=36, fill=CARD, outline=LINE, width=3)
     for k, cy in enumerate((by0 + 30, by0 + 30)):
         d.ellipse((bx0 + 36 + k * 40, cy, bx0 + 58 + k * 40, cy + 22), fill=LINE)
     d.ellipse((bx0 + 116, by0 + 30, bx0 + 138, by0 + 52), fill=LINE)
@@ -152,7 +152,7 @@ def scene_b(d, f, t0):
         d.rounded_rectangle((bar_x, y + 8, bar_x + bar_max, y + 72), radius=32, fill=CARD)
         w = max(64, bar_max * frac * p)
         if p > 0:
-            d.rounded_rectangle((bar_x, y + 8, bar_x + w, y + 72), radius=32, fill=mix(ACCENT_DEEP, ACCENT, i / 2))
+            d.rounded_rectangle((bar_x, y + 8, bar_x + w, y + 72), radius=32, fill=mix(ACCENT_DEEP, (90, 170, 245), i / 2))
         d.text((bar_x + bar_max + 40, y + 18), sub, font=F_BARSUB, fill=mix(BG, MUTED, p))
 
     # deploy targets
@@ -167,8 +167,8 @@ def scene_b(d, f, t0):
         d.rounded_rectangle((x, py, x1, py + 110), radius=55, fill=mix(CARD, ACCENT_DEEP, p), outline=mix(LINE, ACCENT, p), width=4)
         # check mark
         cx, cy = x + 58, py + 55
-        d.line((cx - 18, cy, cx - 4, cy + 15, cx + 20, cy - 16), fill=mix(LINE, FG, p), width=8, joint="curve")
-        d.text((x + 100, py + 24), s, font=F_PILL, fill=mix(MUTED, FG, p))
+        d.line((cx - 18, cy, cx - 4, cy + 15, cx + 20, cy - 16), fill=mix(LINE, (255, 255, 255), p), width=8, joint="curve")
+        d.text((x + 100, py + 24), s, font=F_PILL, fill=mix(MUTED, (255, 255, 255), p))
         x = x1 + 60
 
 
